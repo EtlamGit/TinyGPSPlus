@@ -387,7 +387,11 @@ double TinyGPSLocation::lng()
 void TinyGPSDate::commit()
 {
    // get year when sketch is compiled ("Nov 27 2026" -> 2026)
-   const int compileYear = atoi(__DATE__ + 7);
+   constexpr uint32_t compileYear =
+      (__DATE__[7]  - '0') * 1000 +
+      (__DATE__[8]  - '0') * 100 +
+      (__DATE__[9]  - '0') * 10 +
+      (__DATE__[10] - '0');
 
    uint32_t d = newDate / 10000;
    uint32_t m = (newDate / 100) % 100;
